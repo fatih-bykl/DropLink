@@ -44,6 +44,21 @@ def main() -> int:
     parser.add_argument("--mode", choices=("sender", "receiver"), help="Açılış modu")
     parser.add_argument("--autostart", action="store_true", help="Açılışta aktarımı/dinlemeyi otomatik başlat")
     parser.add_argument("--debug", action="store_true", help="Ayrıntılı günlük")
+    cli = parser.add_argument_group("Arayüzsüz (headless) mod")
+    cli.add_argument("--list-devices", action="store_true", help="Ses aygıtlarını listele ve çık")
+    cli.add_argument("--headless", choices=("sender", "receiver"), help="Arayüz olmadan çalıştır")
+    cli.add_argument("--host", help="[sender] Alıcının IP adresi")
+    cli.add_argument("--port", type=int, default=50500, help="UDP ses portu (varsayılan 50500)")
+    cli.add_argument("--source", default="loopback",
+                     help="[sender] loopback | tone | aygıt anahtarı | ad parçası (varsayılan: loopback)")
+    cli.add_argument("--profile", default="48k_s16", help="[sender] 48k_f32 | 48k_s16 | 44k_s16 | 44k_f32")
+    cli.add_argument("--fec", action="store_true", help="[sender] Kayıp koruması (FEC)")
+    cli.add_argument("--output", default="default", help="[receiver] default | aygıt anahtarı | ad parçası")
+    cli.add_argument("--jitter", type=int, default=30, help="[receiver] Jitter buffer hedefi (ms)")
+    cli.add_argument("--no-adaptive", action="store_true", help="[receiver] Uyarlamalı tamponu kapat")
+    cli.add_argument("--volume", type=float, default=100.0, help="[receiver] Ses seviyesi %% (0 = sessiz)")
+    cli.add_argument("--name", help="Ağda görünecek cihaz adı")
+    cli.add_argument("--duration", type=float, default=0, help="Saniye sonra otomatik dur (0 = sınırsız)")
     args, qt_args = parser.parse_known_args()
 
     logging.basicConfig(level=logging.DEBUG if args.debug else logging.INFO,
@@ -51,6 +66,16 @@ def main() -> int:
 
     if sys.platform.startswith("win"):
         _windows_setup()
+        for stream in (sys.stdout, sys.stderr):  # Türkçe karakterler için
+            try:
+                stream.reconfigure(encoding="utf-8")
+            except Exception:
+                pass
+
+    if args.list_devices or args.headless:
+        import headless
+
+        return headless.list_devices() if args.list_devices else headless.run(args)
 
     from PyQt6.QtCore import QTimer
     from PyQt6.QtWidgets import QApplication, QSystemTrayIcon

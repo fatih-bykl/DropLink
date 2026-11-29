@@ -134,6 +134,20 @@ python main.py --mode receiver --autostart --minimized   # açılışta tepsiden
 python main.py --debug                                   # ayrıntılı günlük
 ```
 
+### Arayüzsüz (headless) mod — test ve otomasyon için
+
+Telemetri her saniye tek satır olarak terminale yazılır.
+
+```bash
+python main.py --list-devices                                        # aygıt anahtarlarını göster
+python main.py --headless receiver --output default --jitter 30      # alıcı
+python main.py --headless sender --host 192.168.1.222 --source tone --fec            # test tonu gönder
+python main.py --headless sender --host 192.168.1.222 --source loopback --duration 60 # sistem sesi, 60 sn
+```
+
+`--source` ve `--output` için `loopback`/`default`, `tone`, `--list-devices` çıktısındaki anahtar
+veya aygıt adının bir parçası (ör. `--source DDJ`) kullanılabilir. Alıcıda `--volume 0` sessiz dinler.
+
 ## Sorun Giderme
 
 | Belirti | Çözüm |
