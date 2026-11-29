@@ -66,7 +66,24 @@ python main.py
   ```
 * Ağ profiliniz "Ortak (Public)" ise keşif çalışmayabilir; Ayarlar → Ağ → *Özel* yapın.
 
-### Linux (PipeWire veya PulseAudio)
+### CachyOS / Arch Linux — sisteme kalıcı kurulum (önerilen)
+
+Depodaki kaynak koddan gerçek bir pacman paketi (`droplink`) üretip kurar. Eksik bağımlılıkları pacman ile
+yükler, uygulama menüsüne "DropLink" girdisini ve simgesini ekler, terminale `droplink` komutunu ekler.
+`ufw` açıksa ses portlarına izin vermeyi de önerir.
+
+```bash
+git clone https://github.com/fatih-bykl/DropLink.git
+cd DropLink
+./install-cachyos.sh
+```
+
+* Güncelleme: `git pull && ./install-cachyos.sh`
+* Kaldırma: `sudo pacman -R droplink` (ayarlar `~/.config/DropLink/` altında kalır)
+* Depolarda bulunmayan `sounddevice` ve `soundcard` (saf Python) paketin içine gömülür;
+  diğer tüm bağımlılıklar resmi depolardan gelir.
+
+### Linux (PipeWire veya PulseAudio) — geliştirme ortamı (venv)
 
 Sistem paketleri (PortAudio ve libpulse):
 

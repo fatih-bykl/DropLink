@@ -1,0 +1,74 @@
+# Maintainer: DropLink
+#
+# Yerel depodan Arch / CachyOS paketi üretir:
+#     cd packaging/arch && makepkg -si
+# veya depo kökünden:  ./install-cachyos.sh
+
+pkgname=droplink
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="LAN üzerinden düşük gecikmeli sistem sesi aktarımı (PipeWire/PulseAudio, PyQt6)"
+arch=('any')
+license=('custom')
+depends=(
+  'python'
+  'python-pyqt6'
+  'python-numpy'
+  'python-cffi'
+  'python-soxr'
+  'python-zeroconf'
+  'python-ifaddr'
+  'portaudio'
+  'libpulse'
+)
+optdepends=(
+  'pipewire-pulse: PipeWire sistemlerinde sistem sesi yakalama ve çalma için (önerilir)'
+  'ufw: güvenlik duvarı kuralı eklemek için'
+)
+makedepends=('python')
+install=droplink.install
+source=()
+
+# Depolarda bulunmayan saf-Python bağımlılıklar (paketin içine gömülür)
+_vendor_pkgs=('sounddevice==0.5.6' 'soundcard==0.4.6')
+
+_repo="${DROPLINK_SRC:-$(cd "$startdir/../.." && pwd)}"
+
+pkgver() {
+  cd "$_repo"
+  local base count
+  base=$(sed -n 's/^APP_VERSION = "\(.*\)"/\1/p' ui_main.py)
+  if count=$(git rev-list --count HEAD 2>/dev/null); then
+    printf '%s.r%s.g%s' "${base:-1.0.0}" "$count" "$(git rev-parse --short HEAD)"
+  else
+    printf '%s' "${base:-1.0.0}"
+  fi
+}
+
+build() {
+  cd "$srcdir"
+  rm -rf vendor buildenv
+  python -m venv buildenv
+  buildenv/bin/python -m pip install --quiet --disable-pip-version-check \
+    --no-deps --no-compile --target vendor "${_vendor_pkgs[@]}"
+  rm -rf vendor/bin vendor/*.dist-info/RECORD
+}
+
+package() {
+  local appdir="$pkgdir/usr/lib/$pkgname"
+  install -dm755 "$appdir"
+  install -m644 "$_repo"/*.py "$appdir/"
+  cp -r "$srcdir/vendor" "$appdir/vendor"
+  find "$appdir/vendor" -type d -exec chmod 755 {} +
+  find "$appdir/vendor" -type f -exec chmod 644 {} +
+  python -m compileall -q -d "/usr/lib/$pkgname" "$appdir"
+
+  install -Dm755 /dev/stdin "$pkgdir/usr/bin/$pkgname" <<'EOF'
+#!/bin/sh
+exec /usr/bin/python3 /usr/lib/droplink/main.py "$@"
+EOF
+
+  install -Dm644 "$_repo/packaging/linux/droplink.desktop" "$pkgdir/usr/share/applications/droplink.desktop"
+  install -Dm644 "$_repo/packaging/linux/droplink.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/droplink.svg"
+  install -Dm644 "$_repo/README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
+}

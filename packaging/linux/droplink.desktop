@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=DropLink
+GenericName=LAN Audio Streaming
+GenericName[tr]=Ağ Üzerinden Ses Aktarımı
+Comment=Stream system audio to another computer on the local network with low latency
+Comment[tr]=Sistem sesini yerel ağdaki başka bir bilgisayara düşük gecikmeyle aktarın
+Exec=droplink
+Icon=droplink
+Terminal=false
+Categories=AudioVideo;Audio;Network;
+Keywords=audio;stream;lan;network;loopback;pipewire;ses;aktarım;
+StartupWMClass=droplink

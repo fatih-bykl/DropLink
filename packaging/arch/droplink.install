@@ -1,0 +1,24 @@
+_hint() {
+  cat <<'EOF'
+==> DropLink kuruldu. Uygulama menüsünden "DropLink" ile veya terminalden `droplink` ile başlatın.
+==> Güvenlik duvarı (ufw) açıksa ağdan ses alabilmek için bir kez şunu çalıştırın:
+      sudo ufw allow from 192.168.0.0/16 to any port 50500,50555 proto udp
+==> Kaldırmak için:  sudo pacman -R droplink
+EOF
+}
+
+post_install() {
+  gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor 2>/dev/null || true
+  update-desktop-database -q /usr/share/applications 2>/dev/null || true
+  _hint
+}
+
+post_upgrade() {
+  gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor 2>/dev/null || true
+  update-desktop-database -q /usr/share/applications 2>/dev/null || true
+}
+
+post_remove() {
+  gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor 2>/dev/null || true
+  update-desktop-database -q /usr/share/applications 2>/dev/null || true
+}

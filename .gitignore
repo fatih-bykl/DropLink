@@ -20,3 +20,8 @@ dist/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# makepkg çıktıları
+packaging/arch/src/
+packaging/arch/pkg/
+*.pkg.tar.*

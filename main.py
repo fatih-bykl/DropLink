@@ -16,7 +16,12 @@ import signal
 import sys
 
 # Modüllerin, uygulama hangi dizinden çalıştırılırsa çalıştırılsın bulunabilmesi için
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+_APP_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, _APP_DIR)
+# Sistem paketi kurulumunda (ör. Arch paketi) depolarda olmayan saf-Python bağımlılıklar burada durur
+_VENDOR_DIR = os.path.join(_APP_DIR, "vendor")
+if os.path.isdir(_VENDOR_DIR):
+    sys.path.insert(1, _VENDOR_DIR)
 
 
 def _windows_setup() -> None:
