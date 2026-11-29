@@ -1,0 +1,13 @@
+# DropLink — Python 3.11+ (Windows için 3.11–3.13 önerilir: PyAudioWPatch tekerlekleri)
+PyQt6>=6.5
+numpy>=1.24
+sounddevice>=0.4.6          # PortAudio: çalma (Windows WASAPI / Linux ALSA) + giriş aygıtları
+soxr>=0.3.7                 # Yüksek kaliteli örnekleme hızı dönüştürme (44.1 <-> 48 kHz)
+zeroconf>=0.131             # mDNS otomatik keşif (UDP broadcast'e ek olarak)
+ifaddr>=0.2                 # Ağ arayüzlerini / broadcast adreslerini bulmak için
+
+# Linux: PipeWire / PulseAudio monitör kaynakları ve sink'leri (libpulse üzerinden)
+soundcard>=0.4.3; sys_platform == "linux"
+
+# Windows: WASAPI Loopback ile sanal kablo gerektirmeden sistem sesi yakalama
+PyAudioWPatch>=0.2.12; sys_platform == "win32"

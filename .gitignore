@@ -1,0 +1,22 @@
+# Sanal ortamlar (her makine kendi ortamını kurar)
+.venv/
+.venv-*/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Paketleme
+build/
+dist/
+*.spec
+
+# Editör / işletim sistemi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
