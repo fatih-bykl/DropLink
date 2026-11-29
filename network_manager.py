@@ -559,8 +559,14 @@ class ReceiverWorker(QThread):
         announcer = None
         try:
             sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-            if not IS_WINDOWS:
-                sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            # Ses portu tek bir alıcıya ait olmalı: SO_REUSEADDR kullanılmaz (Linux'ta iki alıcının
+            # aynı portu sessizce paylaşmasına yol açar). Windows'ta başka bir uygulamanın portu
+            # SO_REUSEADDR ile ele geçirmesini de engelle.
+            if IS_WINDOWS and hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+                try:
+                    sock.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+                except OSError:
+                    pass
             _tune_socket(sock, rcvbuf=1 << 20, sndbuf=1 << 18)
             try:
                 sock.bind(("0.0.0.0", self.port))
