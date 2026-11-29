@@ -186,9 +186,25 @@ veya aygıt adının bir parçası (ör. `--source DDJ`) kullanılabilir. Alıc�
 | `HELLO`/`BYE` | Gönderici kalp atışı / akış sonu |
 | Keşif beacon'ı | UDP 50555'e JSON: `{app, id, name, port, state, os}` |
 
-## Paketleme (isteğe bağlı)
+## Paketleme: Windows kurulum dosyası
 
-```bash
-pip install pyinstaller
-pyinstaller --noconfirm --windowed --name DropLink main.py
+`packaging\build.ps1`, uygulamayı PyInstaller ile paketler ve Inno Setup ile tek bir
+kurulum dosyası (`dist\installer\DropLink-Setup-<sürüm>.exe`) üretir.
+
+Gerekenler: proje kökünde `.venv` (yukarıdaki Windows kurulumu) ve
+[Inno Setup 6 veya 7](https://jrsoftware.org/isdl.php).
+
+```powershell
+.\packaging\build.ps1 -Version 1.0.0
 ```
+
+Kurulum dosyası:
+
+- uygulamayı `Program Files\DropLink` altına kurar, Başlat menüsü ve (isteğe bağlı) masaüstü kısayolu ekler,
+- isteğe bağlı olarak Windows açılışında sistem tepsisinde başlatır (`--minimized`),
+- alıcı modu ve otomatik keşif için Windows Güvenlik Duvarı'nda UDP 50500 ve 50555'e
+  (özel ve etki alanı ağlarında) izin verir; kaldırılınca bu kuralı siler,
+- kurulum bitince uygulamayı açar.
+
+Paketlenmiş `DropLink.exe` pencereli bir uygulamadır; headless mod çıktısını görmek için
+çıktıyı yönlendirin: `DropLink.exe --list-devices > aygitlar.txt`.
