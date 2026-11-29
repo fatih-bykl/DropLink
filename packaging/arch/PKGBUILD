@@ -1,4 +1,4 @@
-# Maintainer: DropLink
+# Maintainer: Fatih Bıyıklı <https://github.com/fatih-bykl>
 #
 # Yerel depodan Arch / CachyOS paketi üretir:
 #     cd packaging/arch && makepkg -si
@@ -9,7 +9,8 @@ pkgver=1.0.0
 pkgrel=1
 pkgdesc="LAN üzerinden düşük gecikmeli sistem sesi aktarımı (PipeWire/PulseAudio, PyQt6)"
 arch=('any')
-license=('custom')
+url="https://github.com/fatih-bykl/DropLink"
+license=('MIT')
 depends=(
   'python'
   'python-pyqt6'
@@ -71,4 +72,5 @@ EOF
   install -Dm644 "$_repo/packaging/linux/droplink.desktop" "$pkgdir/usr/share/applications/droplink.desktop"
   install -Dm644 "$_repo/packaging/linux/droplink.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/droplink.svg"
   install -Dm644 "$_repo/README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 "$_repo/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
